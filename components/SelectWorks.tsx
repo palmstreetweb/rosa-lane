@@ -1,6 +1,6 @@
 "use client";
 
-import { works, featuredBlurb } from "@/lib/content";
+import { works, featuredBlurb, workImage1, workImage2, workImage3, featuredWorkImage } from "@/lib/content";
 import { EditorialImage } from "./ImagePlaceholder";
 
 export function SelectWorks() {
@@ -21,8 +21,9 @@ export function SelectWorks() {
         {/* Gallery Image 1: Tall 2:3 Ratio */}
         <div className="col-span-12 md:col-span-4 transform md:translate-y-16 reveal-on-scroll">
           <EditorialImage
+            src={workImage1.src}
+            alt={workImage1.alt}
             type="editorialTall"
-            alt="Editorial Styling Study 01"
             className="shadow-md"
           />
           <span className="block mt-3 text-xs font-sans font-bold tracking-widest text-ink/40 uppercase">
@@ -33,8 +34,9 @@ export function SelectWorks() {
         {/* Gallery Image 2: Square 1:1 Ratio */}
         <div className="col-span-12 md:col-span-5 transform md:-translate-y-8 reveal-on-scroll delay-100">
           <EditorialImage
+            src={workImage2.src}
+            alt={workImage2.alt}
             type="square"
-            alt="Editorial Styling Study 02"
             className="shadow-md"
           />
           <span className="block mt-3 text-xs font-sans font-bold tracking-widest text-ink/40 uppercase">
@@ -45,8 +47,9 @@ export function SelectWorks() {
         {/* Gallery Image 3: Portrait 4:5 Ratio */}
         <div className="col-span-12 md:col-span-3 transform md:translate-y-24 reveal-on-scroll delay-200">
           <EditorialImage
+            src={workImage3.src}
+            alt={workImage3.alt}
             type="portrait"
-            alt="Editorial Styling Study 03"
             className="shadow-md"
           />
           <span className="block mt-3 text-xs font-sans font-bold tracking-widest text-ink/40 uppercase">
@@ -81,8 +84,9 @@ export function SelectWorks() {
         {/* Landscape Image Left */}
         <div className="lg:col-span-8 reveal-on-scroll">
           <EditorialImage
+            src={featuredWorkImage.src}
+            alt={featuredWorkImage.alt}
             type="landscape"
-            alt="Featured Project Campaign"
             className="shadow-lg"
           />
           <span className="block mt-3 text-xs font-sans font-bold tracking-widest text-ink/40 uppercase">

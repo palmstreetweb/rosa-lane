@@ -1,6 +1,6 @@
 "use client";
 
-import { latestProject } from "@/lib/content";
+import { latestProject, latestProjectImage } from "@/lib/content";
 import { EditorialImage } from "./ImagePlaceholder";
 
 export function LatestProject() {
@@ -11,8 +11,9 @@ export function LatestProject() {
           {/* Image Left */}
           <div className="md:col-span-7 reveal-on-scroll">
             <EditorialImage
+              src={latestProjectImage.src}
+              alt={latestProjectImage.alt}
               type="landscape"
-              alt="Latest Project — Transit Street Photography"
               className="shadow-md"
             />
           </div>

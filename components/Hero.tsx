@@ -1,6 +1,6 @@
 "use client";
 
-import { profile } from "@/lib/content";
+import { profile, heroImage } from "@/lib/content";
 import { EditorialImage } from "./ImagePlaceholder";
 
 export function Hero() {
@@ -34,9 +34,10 @@ export function Hero() {
         {/* Floating Portrait foreground image */}
         <div className="col-start-3 col-end-11 sm:col-start-4 sm:col-end-10 md:col-start-5 md:col-end-9 row-start-1 z-10 w-full max-w-[380px] mx-auto transform translate-y-[20%] sm:translate-y-[28%] md:translate-y-[35%] shadow-2xl reveal-on-scroll delay-200">
           <EditorialImage
+            src={heroImage.src}
+            alt={heroImage.alt}
             type="portrait"
             priority
-            alt="Rosa Lane Editorial Styling Portrait"
           />
         </div>
       </div>
