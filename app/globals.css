@@ -1,26 +1,151 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Color Palette (PSW Design System) */
+  --bg: #F2F1ED;         /* Warm off-white */
+  --bg-alt: #E8E8E6;     /* Cool grey section background */
+  --accent: #FF3B16;     /* Vivid orange-red (large text only) */
+  --ink: #1A1A1A;        /* Near-black for readability */
+
+  /* System overrides to align with theme */
+  --background: var(--bg);
+  --foreground: var(--ink);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@theme {
+  /* Fonts */
+  --font-sans: var(--font-inter), sans-serif;
+  --font-serif: var(--font-fraunces), serif;
+  --font-fraunces-italic: var(--font-fraunces-italic), serif;
+
+  /* Theme Colors mapped to custom properties */
+  --color-bg: var(--bg);
+  --color-bg-alt: var(--bg-alt);
+  --color-accent: var(--accent);
+  --color-ink: var(--ink);
+
+  /* Micro-animations and transitions */
+  --transition-editorial: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* Keyboard focus states for web accessibility */
+  *:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* --- Premium Editorial Typography & Utilities --- */
+.hero-display-text {
+  font-family: var(--font-serif);
+  font-size: clamp(4rem, 18vw, 16rem);
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+  color: var(--accent);
+}
+
+.heavy-sans-heading {
+  font-family: var(--font-sans);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+/* Elegant underline transition for links */
+.underline-reveal {
+  position: relative;
+  display: inline-block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.underline-reveal::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  transform: scaleX(0);
+  height: 1px;
+  bottom: -2px;
+  left: 0;
+  background-color: currentColor;
+  transform-origin: bottom right;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.underline-reveal:hover::after {
+  transform: scaleX(1);
+  transform-origin: bottom left;
+}
+
+/* Grayscale to color & hover scale for editorial images */
+.editorial-image-container {
+  overflow: hidden;
+  position: relative;
+  background-color: var(--bg-alt);
+  transition: var(--transition-editorial);
+}
+
+.editorial-image {
+  filter: grayscale(100%);
+  transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), filter 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, filter;
+}
+
+.editorial-image-container:hover .editorial-image {
+  filter: grayscale(0%);
+  transform: scale(1.05);
+}
+
+/* Scroll reveal classes for organic entrance animations */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-on-scroll.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Delay modifiers for sequential item reveals */
+.delay-100 { transition-delay: 100ms; }
+.delay-200 { transition-delay: 200ms; }
+.delay-300 { transition-delay: 300ms; }
+.delay-400 { transition-delay: 400ms; }
+
+/* Handle prefers-reduced-motion for a11y */
+@media (prefers-reduced-motion: reduce) {
+  .reveal-on-scroll {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  
+  .editorial-image {
+    filter: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+  
+  html {
+    scroll-behavior: auto !important;
+  }
 }
