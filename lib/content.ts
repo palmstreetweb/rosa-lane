@@ -55,7 +55,7 @@ export const featuredBlurb: string[] = [
 
 export const latestProject: LatestProject = {
   label: "Latest Project",
-  title: "Transit — street photography",
+  title: "Adorned — jewelry styling",
   note: "Launching early next year"
 };
 
